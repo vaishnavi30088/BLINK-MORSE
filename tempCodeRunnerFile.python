@@ -1,0 +1,20 @@
+import cv2
+
+# Open the default camera (0 = default webcam)
+cap = cv2.VideoCapture(0)
+
+# Check if the camera opened successfully
+if not cap.isOpened():
+    print("Cannot open camera")
+    exit()
+
+# Get camera properties
+width = cap.get(cv2.CAP_PROP_FRAME_WIDTH)
+height = cap.get(cv2.CAP_PROP_FRAME_HEIGHT)
+fps = cap.get(cv2.CAP_PROP_FPS)
+
+print(f"Resolution: {int(width)} x {int(height)}")
+print(f"Frames per second (FPS): {fps}")
+
+# Release the camera
+cap.release()
